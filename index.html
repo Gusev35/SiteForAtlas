@@ -305,12 +305,9 @@
 </footer>
 
 <script>
-/* =====================================================================
-   НАСТРОЙКА: вставьте URL вашего Google Apps Script Web App
-   (Deploy → New deployment → Web app → Anyone → скопировать URL)
-   ===================================================================== */
+
 const API_URL = 'https://script.google.com/macros/s/AKfycbxtLa1-XqEi_-yGbbJS5mcvNET2iyQe_XniQGFXp7r4zmewF2XGqVbMpxlPCWhiD14Twg/exec';
-/* ===================================================================== */
+
 
 const TEAM = [
   { name: 'Столбова Алина',    group: 'ПИЭ-23',   role: 'Проект-менеджер',           photo: 'Team/StolbovaAlina.png' },
@@ -324,7 +321,7 @@ const TEAM = [
   { name: 'Левкин Андрей',     group: 'МОАИС-23', role: 'Разработчик',               photo: 'Team/LevkinAndrey.png' }
 ];
 
-/* ===================== УТИЛИТЫ ===================== */
+
 function escapeHtml(str) {
   const div = document.createElement('div');
   div.textContent = str == null ? '' : str;
@@ -348,7 +345,6 @@ function showMessage(text, type) {
   }, 5000);
 }
 
-/* ===================== КОМАНДА ===================== */
 function renderTeam() {
   const grid = document.getElementById('teamGrid');
   grid.innerHTML = '';
@@ -370,12 +366,10 @@ function renderTeam() {
   });
 }
 
-/* ===================== API ===================== */
 async function callApi(payload) {
   if (!API_URL || API_URL.indexOf('http') !== 0) {
     throw new Error('API_URL не настроен. Вставьте Web App URL в начале <script>.');
   }
-  // text/plain обходит CORS-preflight, Apps Script это принимает
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -385,7 +379,6 @@ async function callApi(payload) {
   return res.json();
 }
 
-/* ===================== СЕССИЯ (localStorage, только токен и имя) ===================== */
 const SESSION_KEY = 'sfa_session_v2';
 function getSession() {
   try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; }
@@ -395,7 +388,6 @@ function saveSession(token, displayName, role, login) {
 }
 function clearSession() { localStorage.removeItem(SESSION_KEY); }
 
-/* ===================== АВТОРИЗАЦИЯ ===================== */
 const authForms = document.getElementById('authForms');
 const loggedInPanel = document.getElementById('loggedInPanel');
 const navUserBadge = document.getElementById('navUserBadge');
@@ -477,7 +469,7 @@ loginForm.addEventListener('submit', async (e) => {
 async function logout() {
   const s = getSession();
   if (s && s.token) {
-    try { await callApi({ action: 'logout', token: s.token }); } catch (e) { /* игнор */ }
+    try { await callApi({ action: 'logout', token: s.token }); } catch (e) { }
   }
   clearSession();
   renderAuth();
@@ -510,7 +502,6 @@ function renderAuth() {
   updateBlogUI();
 }
 
-/* ===================== БЛОГ ===================== */
 const commentForm = document.getElementById('commentForm');
 const authorInput = document.getElementById('authorInput');
 const textInput = document.getElementById('textInput');
@@ -603,7 +594,6 @@ commentForm.addEventListener('submit', async (e) => {
 
 document.getElementById('btnReload').addEventListener('click', loadPosts);
 
-/* ===================== ИНИЦИАЛИЗАЦИЯ ===================== */
 renderTeam();
 renderAuth();
 loadPosts();

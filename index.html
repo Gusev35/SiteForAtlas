@@ -503,7 +503,6 @@ function renderAuth() {
         <div class="avatar">${escapeHtml(initial)}</div>
         <div class="welcome">Добро пожаловать, ${escapeHtml(session.displayName)}!</div>
         <div class="email">Логин: ${escapeHtml(session.login)}</div>
-        <div class="role">Роль: ${escapeHtml(session.role)}</div>
         <button class="btn-logout" onclick="logout()">Выйти</button>
       </div>
     `;
@@ -552,6 +551,10 @@ async function loadPosts() {
     posts.forEach(p => {
       const el = document.createElement('div');
       el.className = 'comment';
+      
+      
+      const authorRoleText = p.authorRole ? `, ${p.authorRole}` : ''; 
+      
       el.innerHTML = `
         <div class="meta">
           <span class="author">${escapeHtml(p.title)}</span>
@@ -559,7 +562,7 @@ async function loadPosts() {
         </div>
         <div class="meta">
           <span style="color:#0ea5e9;font-size:0.85rem;font-weight:600;">
-            ${escapeHtml(p.authorName || p.author || '')}
+            ${escapeHtml(p.authorName || p.author || '')}${escapeHtml(authorRoleText)}
           </span>
         </div>
         <div class="text">${escapeHtml(p.content)}</div>

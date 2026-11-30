@@ -251,6 +251,16 @@
         <input type="text" id="regName" placeholder="Отображаемое имя" required maxlength="60" autocomplete="name">
         <input type="password" id="regPassword" placeholder="Пароль (мин. 6 символов)" required minlength="6" autocomplete="new-password">
         <input type="password" id="regPassword2" placeholder="Повторите пароль" required minlength="6" autocomplete="new-password">
+        
+        <select id="regRole" required style="padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 1rem;">
+          <option value="" disabled selected>Выберите вашу роль в проекте...</option>
+          <option value="Проект-менеджер">Проект-менеджер</option>
+          <option value="Аналитик + Технический писатель">Аналитик + Технический писатель</option>
+          <option value="Проектировщик">Проектировщик</option>
+          <option value="Тестировщик">Тестировщик</option>
+          <option value="Разработчик">Разработчик</option>
+        </select>
+
         <button type="submit" id="registerBtn">Зарегистрироваться</button>
       </form>
 
@@ -411,16 +421,20 @@ registerForm.addEventListener('submit', async (e) => {
   const displayName = document.getElementById('regName').value.trim();
   const pass = document.getElementById('regPassword').value;
   const pass2 = document.getElementById('regPassword2').value;
+  
+  const role = document.getElementById('regRole').value; 
 
   if (pass !== pass2) { showMessage('Пароли не совпадают', 'error'); return; }
   if (!/^[A-Za-z0-9_.-]{3,40}$/.test(login)) {
     showMessage('Логин: 3–40 символов, латиница/цифры/._-', 'error'); return;
   }
+  if (!role) { showMessage('Пожалуйста, выберите роль', 'error'); return; } 
 
   const btn = document.getElementById('registerBtn');
   btn.disabled = true; btn.textContent = 'Отправка…';
   try {
-    const r = await callApi({ action: 'register', login, password: pass, displayName });
+    const r = await callApi({ action: 'register', login, password: pass, displayName, role }); 
+    
     if (r.ok) {
       showMessage('Регистрация успешна! Теперь войдите.', 'success');
       registerForm.reset();

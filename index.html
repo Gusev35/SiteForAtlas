@@ -503,6 +503,7 @@ function renderAuth() {
         <div class="avatar">${escapeHtml(initial)}</div>
         <div class="welcome">Добро пожаловать, ${escapeHtml(session.displayName)}!</div>
         <div class="email">Логин: ${escapeHtml(session.login)}</div>
+        <div class="role">Роль: ${escapeHtml(session.role)}</div>
         <button class="btn-logout" onclick="logout()">Выйти</button>
       </div>
     `;

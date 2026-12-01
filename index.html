@@ -14,6 +14,7 @@
     background: #f4f7fa;
   }
 
+  /* --- НАВИГАЦИЯ --- */
   nav {
     position: sticky; top: 0;
     background: #1e293b;
@@ -24,170 +25,136 @@
   }
   nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; transition: color 0.3s; }
   nav a:hover { color: #38bdf8; }
-  nav .user-badge { margin-left: auto; color: #38bdf8; font-weight: 600; font-size: 0.95rem; }
+  
+  /* Правый блок навигации */
+  .nav-user-area { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+  .nav-user-badge { color: #38bdf8; font-weight: 600; font-size: 0.95rem; }
+  .btn-login-nav {
+    background: #0ea5e9; color: #fff; border: none; padding: 0.5rem 1.2rem;
+    border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.3s;
+  }
+  .btn-login-nav:hover { background: #0284c7; }
 
+  /* --- СЕКЦИИ --- */
   section {
-    max-width: 1150px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    max-width: 1150px; margin: 2rem auto; padding: 2rem;
+    background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
   }
   section h2 {
     font-size: 2rem; margin-bottom: 1.5rem; color: #1e293b;
     border-left: 5px solid #38bdf8; padding-left: 0.75rem;
   }
-  section h3 { color: #0ea5e9; margin: 1.5rem 0 0.5rem; font-size: 1.3rem; }
   section p { margin-bottom: 1rem; color: #475569; }
 
-  .subblocks {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem; margin-top: 1rem;
+  /* --- БЛОКИ "О ПРОЕКТЕ" --- */
+  .info-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem;
   }
-  .subblock {
-    background: #f1f5f9; padding: 1.5rem; border-radius: 10px;
-    border-top: 4px solid #38bdf8;
-    transition: transform 0.3s, box-shadow 0.3s;
+  .info-card {
+    background: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;
+    border-top: 4px solid #38bdf8; transition: transform 0.3s;
   }
-  .subblock:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2); }
-  .subblock h3 { margin-top: 0; color: #1e293b; }
+  .info-card:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
+  .info-card h3 { color: #0ea5e9; margin-bottom: 0.75rem; font-size: 1.2rem; }
+  
+  /* --- ЭТАПЫ РАЗРАБОТКИ --- */
+  .timeline { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .step {
+    display: flex; align-items: flex-start; gap: 1rem; padding: 1rem;
+    background: #f1f5f9; border-radius: 8px; border-left: 4px solid #cbd5e1;
+  }
+  .step.done { background: #f0fdf4; border-left-color: #22c55e; }
+  .step-icon {
+    width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 0.9rem; flex-shrink: 0;
+    background: #e2e8f0; color: #64748b;
+  }
+  .step.done .step-icon { background: #22c55e; color: #fff; }
+  .step-text { flex: 1; }
+  .step-text strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
 
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem;
+  /* --- ГАЛЕРЕЯ --- */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .gallery-item {
+    background: #e2e8f0; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center; color: #64748b;
+    border: 2px dashed #cbd5e1; transition: all 0.3s;
   }
+  .gallery-item:hover { border-color: #38bdf8; color: #0ea5e9; background: #f0f9ff; cursor: pointer; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* --- КОМАНДА --- */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
   .team-card {
-    background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
-    padding: 1.5rem 1rem; border-radius: 12px; text-align: center;
-    transition: transform 0.3s, box-shadow 0.3s;
+    background: linear-gradient(135deg, #e0f2fe, #f0f9ff); padding: 1.5rem 1rem;
+    border-radius: 12px; text-align: center; transition: transform 0.3s;
   }
   .team-card:hover { transform: scale(1.03); box-shadow: 0 8px 24px rgba(56,189,248,0.25); }
-  .team-card .avatar-img {
-    width: 90px; height: 90px; border-radius: 50%;
-    object-fit: cover; margin: 0 auto 1rem; display: block;
-    background: #38bdf8; border: 3px solid #fff;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-  }
-  .team-card .avatar-initial {
-    width: 90px; height: 90px; border-radius: 50%;
-    margin: 0 auto 1rem;
-    background: #38bdf8; color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2rem; font-weight: bold;
-    border: 3px solid #fff;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  .team-card .avatar-img, .team-card .avatar-initial {
+    width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 1rem;
+    object-fit: cover; background: #38bdf8; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; font-weight: bold; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.15);
   }
   .team-card .name { font-size: 1.1rem; font-weight: 700; color: #1e293b; }
-  .team-card .group { color: #0ea5e9; font-size: 0.88rem; margin: 0.2rem 0; font-weight: 600; }
+  .team-card .group { color: #0ea5e9; font-size: 0.88rem; font-weight: 600; }
   .team-card .role { color: #64748b; font-size: 0.9rem; font-style: italic; }
 
-  .auth-container { max-width: 440px; margin: 0 auto; }
-  .auth-tabs {
-    display: flex; gap: 0.5rem; margin-bottom: 1.5rem;
-    background: #f1f5f9; padding: 0.4rem; border-radius: 10px;
+  /* --- БЛОГ --- */
+  .comment-form { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; background: #f8fafc; padding: 1.25rem; border-radius: 10px; }
+  .comment-form input, .comment-form textarea, .comment-form select {
+    padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 1rem; resize: vertical;
   }
-  .auth-tabs button {
-    flex: 1; padding: 0.7rem; border: none; background: transparent;
-    border-radius: 8px; font-size: 1rem; font-weight: 600;
-    color: #64748b; cursor: pointer; transition: all 0.3s;
-  }
-  .auth-tabs button.active { background: #fff; color: #0ea5e9; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  .auth-form { display: flex; flex-direction: column; gap: 0.9rem; }
-  .auth-form input {
-    padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px;
-    font-family: inherit; font-size: 1rem;
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-  .auth-form input:focus {
-    outline: none; border-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56,189,248,0.2);
-  }
-  .auth-form button[type="submit"] {
-    background: #0ea5e9; color: #fff; border: none;
-    padding: 0.85rem; border-radius: 8px; font-size: 1rem;
-    font-weight: 600; cursor: pointer; transition: background 0.3s;
-  }
-  .auth-form button[type="submit"]:hover { background: #0284c7; }
-  .auth-form button[type="submit"]:disabled { background: #94a3b8; cursor: not-allowed; }
-  .auth-message { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.95rem; display: none; }
-  .auth-message.error { display: block; background: #fee2e2; color: #b91c1c; border-left: 4px solid #ef4444; }
-  .auth-message.success { display: block; background: #dcfce7; color: #15803d; border-left: 4px solid #22c55e; }
-  .auth-message.info { display: block; background: #e0f2fe; color: #0369a1; border-left: 4px solid #0ea5e9; }
-  .logged-in-panel {
-    text-align: center; padding: 1.5rem;
-    background: #f0f9ff; border-radius: 12px; border: 2px solid #38bdf8;
-  }
-  .logged-in-panel .avatar {
-    width: 80px; height: 80px; border-radius: 50%; background: #0ea5e9;
-    color: #fff; display: flex; align-items: center; justify-content: center;
-    font-size: 2rem; font-weight: bold; margin: 0 auto 1rem;
-  }
-  .logged-in-panel .welcome { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-bottom: 0.25rem; }
-  .logged-in-panel .email { color: #64748b; font-size: 0.9rem; margin-bottom: 0.25rem; }
-  .logged-in-panel .role { color: #0ea5e9; font-size: 0.85rem; margin-bottom: 1.25rem; font-weight: 600; text-transform: uppercase; }
-  .btn-logout {
-    background: #ef4444; color: #fff; border: none;
-    padding: 0.7rem 1.5rem; border-radius: 8px; font-size: 0.95rem;
-    font-weight: 600; cursor: pointer; transition: background 0.3s;
-  }
-  .btn-logout:hover { background: #dc2626; }
-
-  .blog-toolbar {
-    display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;
-  }
-  .btn {
-    padding: 0.6rem 1.1rem; border: none; border-radius: 8px;
-    font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
-  }
-  .btn-primary { background: #0ea5e9; color: #fff; }
-  .btn-primary:hover { background: #0284c7; }
-  .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
-  .btn-secondary { background: #e2e8f0; color: #1e293b; }
-  .btn-secondary:hover { background: #cbd5e1; }
-
-  .comment-form {
-    display: flex; flex-direction: column; gap: 0.75rem;
-    margin-bottom: 2rem; background: #f8fafc; padding: 1.25rem; border-radius: 10px;
-  }
-  .comment-form input, .comment-form textarea {
-    padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;
-    font-family: inherit; font-size: 1rem; resize: vertical;
-  }
-  .comment-form input:focus, .comment-form textarea:focus {
-    outline: none; border-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56,189,248,0.2);
-  }
-  .comment-form input[readonly] { background: #e0f2fe; cursor: default; }
-  .comment-form button {
-    background: #0ea5e9; color: #fff; border: none;
-    padding: 0.75rem; border-radius: 8px; font-size: 1rem;
-    font-weight: 600; cursor: pointer; transition: background 0.3s;
-  }
+  .comment-form input:focus, .comment-form textarea:focus, .comment-form select:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .comment-form button { background: #0ea5e9; color: #fff; border: none; padding: 0.75rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; }
   .comment-form button:hover { background: #0284c7; }
-  .comment-form button:disabled { background: #94a3b8; cursor: not-allowed; }
-  .blog-hint { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1rem; }
+  
   .comments-list { display: flex; flex-direction: column; gap: 1rem; }
-  .comment {
-    background: #f1f5f9; padding: 1rem 1.25rem; border-radius: 10px;
-    border-left: 4px solid #38bdf8; animation: fadeIn 0.4s ease;
-  }
+  .comment { background: #f1f5f9; padding: 1rem 1.25rem; border-radius: 10px; border-left: 4px solid #38bdf8; animation: fadeIn 0.4s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
   .comment .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
-  .comment .author { font-weight: 700; color: #1e293b; }
+  .comment .author { font-weight: 700; color: #1e293b; font-size: 1.1rem; }
   .comment .date { color: #94a3b8; font-size: 0.85rem; }
-  .comment .text { color: #475569; white-space: pre-wrap; }
+  .comment .text { color: #475569; white-space: pre-wrap; margin-top: 0.5rem; }
 
-  .video-wrapper {
-    position: relative; padding-bottom: 56.25%; height: 0;
-    overflow: hidden; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  /* --- ВИДЕО --- */
+  .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+  /* --- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ --- */
+  .modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; z-index: 1000;
   }
-  .video-wrapper iframe {
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%; border: 0;
+  .modal-overlay.active { display: flex; }
+  .modal-content {
+    background: #fff; width: 100%; max-width: 420px; padding: 2rem;
+    border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative;
+    animation: slideUp 0.3s ease;
   }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .close-modal {
+    position: absolute; top: 15px; right: 15px; background: none; border: none;
+    font-size: 1.5rem; color: #94a3b8; cursor: pointer;
+  }
+  .close-modal:hover { color: #1e293b; }
+  
+  .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: #f1f5f9; padding: 0.4rem; border-radius: 10px; }
+  .auth-tabs button { flex: 1; padding: 0.7rem; border: none; background: transparent; border-radius: 8px; font-size: 1rem; font-weight: 600; color: #64748b; cursor: pointer; transition: all 0.3s; }
+  .auth-tabs button.active { background: #fff; color: #0ea5e9; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .auth-form { display: flex; flex-direction: column; gap: 0.9rem; }
+  .auth-form input, .auth-form select { padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 1rem; }
+  .auth-form input:focus, .auth-form select:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+  .auth-form button[type="submit"] { background: #0ea5e9; color: #fff; border: none; padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .auth-form button[type="submit"]:hover { background: #0284c7; }
+  .auth-message { margin-top: 1rem; padding: 0.75rem; border-radius: 8px; font-size: 0.95rem; display: none; }
+  .auth-message.error { display: block; background: #fee2e2; color: #b91c1c; }
+  .auth-message.success { display: block; background: #dcfce7; color: #15803d; }
+  
+  .logged-in-profile { text-align: center; }
+  .logged-in-profile .avatar { width: 70px; height: 70px; border-radius: 50%; background: #0ea5e9; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; margin: 0 auto 1rem; }
+  .btn-logout { background: #ef4444; color: #fff; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 1rem;}
+  .btn-logout:hover { background: #dc2626; }
 
   footer { text-align: center; padding: 2rem; color: #94a3b8; font-size: 0.9rem; }
 </style>
@@ -196,99 +163,106 @@
 
 <nav>
   <a href="#about">О проекте</a>
+  <a href="#gallery">Галерея</a>
   <a href="#team">Команда</a>
-  <a href="#auth">Авторизация</a>
   <a href="#blog">Блог</a>
   <a href="#training">Тренинг</a>
-  <span class="user-badge" id="navUserBadge"></span>
+  
+  <!-- Правый блок: Авторизация -->
+  <div class="nav-user-area" id="navUserArea">
+    <!-- Сюда JS вставит либо кнопку "Войти", либо имя пользователя -->
+  </div>
 </nav>
 
 <section id="about">
   <h2>О проекте</h2>
-  <p><strong>«Атлас тела человека»</strong> — интерактивное обучающее приложение на платформе <strong>Unity</strong>, предназначенное для изучения анатомии человека в формате 3D. Проект сочетает наглядную визуализацию, игровые механики и понятную навигацию по системам организма.</p>
-
-  <div class="subblocks">
-    <div class="subblock">
+  
+  <div class="info-grid">
+    <div class="info-card">
       <h3>Назначение</h3>
       <p>Помочь студентам и всем интересующимся анатомией изучать строение тела человека наглядно — через интерактивную 3D-модель с подписями, слоями и режимами просмотра.</p>
     </div>
-    <div class="subblock">
-      <h3>Используемые технологии</h3>
-      <p>Unity (C#), Blender для 3D-моделей, Figma для проектирования интерфейса.</p>
+    <div class="info-card">
+      <h3>Технологии</h3>
+      <p>Unity (C#) для сборки приложения, Blender для создания 3D-моделей и анимаций, Figma для проектирования удобного пользовательского интерфейса.</p>
     </div>
-    <div class="subblock">
-      <h3>Этапы разработки</h3>
-      <p>1. Анализ аналогов и спецификация требований.<br>2. Проектирование 3D-сцены и UX.<br>3. Разработка на Unity.<br>4. Тестирование и публикация.</p>
+    <div class="info-card">
+      <h3>Целевая аудитория</h3>
+      <p>Студенты медицинских и биологических вузов, школьники на уроках биологии, а также все, кто хочет лучше понять, как устроен наш организм.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 2rem; color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">Этапы разработки</h3>
+  <div class="timeline">
+    <div class="step done">
+      <div class="step-icon">✓</div>
+      <div class="step-text">
+        <strong>1. Анализ аналогов и спецификация</strong>
+        <span>Сбор требований, изучение конкурентов, составление ТЗ.</span>
+      </div>
+    </div>
+    <div class="step done">
+      <div class="step-icon">✓</div>
+      <div class="step-text">
+        <strong>2. Проектирование 3D-сцены и UX</strong>
+        <span>Создание макетов интерфейса, подготовка 3D-моделей.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">3</div>
+      <div class="step-text">
+        <strong>3. Разработка на Unity</strong>
+        <span>Написание логики, интеграция моделей, настройка света и камер.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">4</div>
+      <div class="step-text">
+        <strong>4. Тестирование и публикация</strong>
+        <span>Проверка работоспособности на разных устройствах, релиз.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Галерея проекта</h2>
+  <p>Скриншоты и концепт-арты из разрабатываемого приложения.</p>
+  <div class="gallery-grid">
+    <!-- Картинка 1 -->
+    <div class="gallery-item">
+      <img src="Gallery/bones.jpg" alt="Скелет человека" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Нет фото (bones)</span>';">
+    </div>
+    <!-- Картинка 2 -->
+    <div class="gallery-item">
+      <img src="Gallery/muscles.jpg" alt="Мышечная система" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Нет фото (muscles)</span>';">
+    </div>
+    <!-- Картинка 3 -->
+    <div class="gallery-item">
+      <img src="Gallery/ui.jpg" alt="Интерфейс приложения" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Нет фото (ui)</span>';">
     </div>
   </div>
 </section>
 
 <section id="team">
   <h2>Команда проекта</h2>
-  <p>Фотографии участников хранятся в папке <code>Team/</code>. Если файл отсутствует — отображается заглушка с инициалом.</p>
-
   <div class="team-grid" id="teamGrid"></div>
-</section>
-
-<section id="auth">
-  <h2>Авторизация</h2>
-
-  <div class="auth-container" id="authContainer">
-    <div id="authForms">
-      <div class="auth-tabs">
-        <button type="button" class="active" data-tab="login">Вход</button>
-        <button type="button" data-tab="register">Регистрация</button>
-      </div>
-
-      <form class="auth-form" id="loginForm">
-        <input type="text" id="loginLogin" placeholder="Логин" required autocomplete="username" minlength="3" maxlength="40">
-        <input type="password" id="loginPassword" placeholder="Пароль" required autocomplete="current-password" minlength="6">
-        <button type="submit" id="loginBtn">Войти</button>
-      </form>
-
-      <form class="auth-form" id="registerForm" style="display:none;">
-        <input type="text" id="regLogin" placeholder="Логин (латиница/цифры, 3–40)" required minlength="3" maxlength="40" autocomplete="username">
-        <input type="text" id="regName" placeholder="Отображаемое имя" required maxlength="60" autocomplete="name">
-        <input type="password" id="regPassword" placeholder="Пароль (мин. 6 символов)" required minlength="6" autocomplete="new-password">
-        <input type="password" id="regPassword2" placeholder="Повторите пароль" required minlength="6" autocomplete="new-password">
-        
-        <select id="regRole" required style="padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 1rem;">
-          <option value="" disabled selected>Выберите вашу роль в проекте...</option>
-          <option value="Проект-менеджер">Проект-менеджер</option>
-          <option value="Аналитик + Технический писатель">Аналитик + Технический писатель</option>
-          <option value="Проектировщик">Проектировщик</option>
-          <option value="Тестировщик">Тестировщик</option>
-          <option value="Разработчик">Разработчик</option>
-        </select>
-
-        <button type="submit" id="registerBtn">Зарегистрироваться</button>
-      </form>
-
-      <div class="auth-message" id="authMessage"></div>
-    </div>
-
-    <div id="loggedInPanel" style="display:none;"></div>
-  </div>
 </section>
 
 <section id="blog">
   <h2>Блог проекта</h2>
-  <p>Отчёты и новости о ходе разработки. Посты хранятся на сервере (Google Диск) и видны всем посетителям. Публиковать может любой авторизованный пользователь.</p>
-  <p class="blog-hint" id="blogHint"></p>
-
-  <div class="blog-toolbar">
-    <button class="btn btn-secondary" id="btnReload">Обновить ленту</button>
-  </div>
+  <p>Отчёты и новости о ходе разработки. Публиковать посты могут только авторизованные участники.</p>
+  <p class="blog-hint" id="blogHint" style="color:#94a3b8; font-size:0.9rem; margin-bottom:1rem;"></p>
 
   <form class="comment-form" id="commentForm" style="display:none;">
     <input type="text" id="postTitle" placeholder="Заголовок поста" required maxlength="120">
-    <input type="text" id="authorInput" placeholder="Автор" readonly>
-    <textarea id="textInput" placeholder="Текст поста..." rows="5" required maxlength="4000"></textarea>
+    <input type="text" id="authorInput" placeholder="Автор" readonly style="background:#e0f2fe; cursor:default;">
+    <textarea id="textInput" placeholder="Текст поста..." rows="4" required maxlength="4000"></textarea>
     <button type="submit" id="postBtn">Опубликовать</button>
   </form>
 
-  <div id="blogNotAuth" style="color:#94a3b8;margin-bottom:1.5rem;">
-    Чтобы публиковать посты, <a href="#auth">войдите или зарегистрируйтесь</a>.
+  <div id="blogNotAuth" style="color:#64748b; margin-bottom:1.5rem; padding:1rem; background:#f1f5f9; border-radius:8px; text-align:center;">
+    Чтобы публиковать посты, нажмите <strong>«Войти»</strong> в правом верхнем углу.
   </div>
 
   <div class="comments-list" id="commentsList">
@@ -299,25 +273,63 @@
 <section id="training">
   <h2>Тренинг</h2>
   <p>Видео-демонстрация работы с приложением «Атлас тела человека» на Unity.</p>
+  
   <div class="video-wrapper">
-    <iframe
-      src="https://vkvideo.ru/video-242791564_456239017?list=ln-ajDRiitGdDZBHE6Z4h"
-      title="Видео тренинга"
-      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
-      allowfullscreen>
-    </iframe>
+    <iframe src="https://vkvideo.ru/video-242791564_456239017?list=ln-ajDRiitGdDZBHE6Z4h" title="Видео тренинга" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe>
   </div>
-  <p style="margin-top:1rem;font-size:0.9rem;color:#94a3b8;">Если видео не отображается — откройте его напрямую: <a href="https://vkvideo.ru/video-242791564_456239017?list=ln-ajDRiitGdDZBHE6Z4h" target="_blank" rel="noopener">ссылка на VK Видео</a>.</p>
+  <p style="margin-top:1rem; font-size:0.9rem; color:#94a3b8;">Если видео не отображается, <a href="https://vkvideo.ru/video-242791564_456239017?list=ln-ajDRiitGdDZBHE6Z4h" target="_blank" rel="noopener">откройте его напрямую на VK</a>.</p>
 </section>
 
 <footer>
   © 2026 Атлас тела человека — Unity. Учебный проект.
 </footer>
 
+<!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+    
+    <div id="authForms">
+      <div class="auth-tabs">
+        <button type="button" class="active" data-tab="login">Вход</button>
+        <button type="button" data-tab="register">Регистрация</button>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <input type="text" id="loginLogin" placeholder="Логин" required autocomplete="username">
+        <input type="password" id="loginPassword" placeholder="Пароль" required autocomplete="current-password">
+        <button type="submit" id="loginBtn">Войти</button>
+      </form>
+
+      <form class="auth-form" id="registerForm" style="display:none;">
+        <input type="text" id="regLogin" placeholder="Логин (латиница/цифры, 3–40)" required minlength="3" maxlength="40">
+        <input type="text" id="regName" placeholder="Отображаемое имя" required maxlength="60">
+        <input type="password" id="regPassword" placeholder="Пароль (мин. 6 символов)" required minlength="6">
+        <input type="password" id="regPassword2" placeholder="Повторите пароль" required minlength="6">
+        <select id="regRole" required>
+          <option value="" disabled selected>Выберите роль...</option>
+          <option value="Проект-менеджер">Проект-менеджер</option>
+          <option value="Аналитик + Технический писатель">Аналитик + Технический писатель</option>
+          <option value="Проектировщик">Проектировщик</option>
+          <option value="Тестировщик">Тестировщик</option>
+          <option value="Разработчик">Разработчик</option>
+        </select>
+        <button type="submit" id="registerBtn">Зарегистрироваться</button>
+      </form>
+      <div class="auth-message" id="authMessage"></div>
+    </div>
+
+    <div id="loggedInPanel" style="display:none;">
+      <!-- Содержимое профиля рендерится через JS -->
+    </div>
+  </div>
+</div>
+
 <script>
-
-const API_URL = 'https://script.google.com/macros/s/AKfycbztEzT8KkaYP206jzmr4AJUSgB3TarTSMH7FnR-9E4moIozzOjLPJgPkKdlRLYMVvPkoQ/exec';
-
+/* =====================================================================
+   НАСТРОЙКА: вставьте ваш URL сюда!
+   ===================================================================== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwik8Gx-dIGfVHMmjMxcCARzsv2xp1DcBjFDBj7AfwaBJby7idi4EJ3dgljVZcHkmEMeg/exec';
 
 const TEAM = [
   { name: 'Столбова Алина',    group: 'ПИЭ-23',   role: 'Проект-менеджер',           photo: 'Team/StolbovaAlina.png' },
@@ -331,7 +343,6 @@ const TEAM = [
   { name: 'Левкин Андрей',     group: 'МОАИС-23', role: 'Разработчик',               photo: 'Team/LevkinAndrey.png' }
 ];
 
-
 function escapeHtml(str) {
   const div = document.createElement('div');
   div.textContent = str == null ? '' : str;
@@ -339,22 +350,10 @@ function escapeHtml(str) {
 }
 function formatDate(iso) {
   const d = new Date(iso);
-  return d.toLocaleString('ru-RU', {
-    day: '2-digit', month: '2-digit', year: 'numeric',
-    hour: '2-digit', minute: '2-digit'
-  });
-}
-function showMessage(text, type) {
-  const el = document.getElementById('authMessage');
-  el.textContent = text;
-  el.className = 'auth-message ' + type;
-  clearTimeout(showMessage._t);
-  showMessage._t = setTimeout(() => {
-    el.className = 'auth-message';
-    el.textContent = '';
-  }, 5000);
+  return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
+/* === РЕНДЕР КОМАНДЫ === */
 function renderTeam() {
   const grid = document.getElementById('teamGrid');
   grid.innerHTML = '';
@@ -363,10 +362,7 @@ function renderTeam() {
     const card = document.createElement('div');
     card.className = 'team-card';
     card.innerHTML = `
-      <img class="avatar-img"
-           src="${person.photo}"
-           alt="${escapeHtml(person.name)}"
-           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <img class="avatar-img" src="${person.photo}" alt="${escapeHtml(person.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       <div class="avatar-initial" style="display:none;">${escapeHtml(initial)}</div>
       <div class="name">${escapeHtml(person.name)}</div>
       <div class="group">${escapeHtml(person.group)}</div>
@@ -376,165 +372,153 @@ function renderTeam() {
   });
 }
 
+/* === API И СЕССИЯ === */
 async function callApi(payload) {
-  if (!API_URL || API_URL.indexOf('http') !== 0) {
-    throw new Error('API_URL не настроен. Вставьте Web App URL в начале <script>.');
-  }
+  if (!API_URL || API_URL.indexOf('http') !== 0) throw new Error('API_URL не настроен');
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(payload)
   });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
 }
 
 const SESSION_KEY = 'sfa_session_v2';
-function getSession() {
-  try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; }
-}
-function saveSession(token, displayName, role, login) {
-  localStorage.setItem(SESSION_KEY, JSON.stringify({ token, displayName, role, login }));
-}
+function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { return null; } }
+function saveSession(token, displayName, role, login) { localStorage.setItem(SESSION_KEY, JSON.stringify({ token, displayName, role, login })); }
 function clearSession() { localStorage.removeItem(SESSION_KEY); }
 
+/* === УПРАВЛЕНИЕ МОДАЛЬНЫМ ОКНОМ === */
+const authModal = document.getElementById('authModal');
 const authForms = document.getElementById('authForms');
 const loggedInPanel = document.getElementById('loggedInPanel');
-const navUserBadge = document.getElementById('navUserBadge');
-const loginForm = document.getElementById('loginForm');
-const registerForm = document.getElementById('registerForm');
+const navUserArea = document.getElementById('navUserArea');
+
+window.openAuthModal = function() { authModal.classList.add('active'); }
+window.closeAuthModal = function() { authModal.classList.remove('active'); }
+
+authModal.addEventListener('click', (e) => {
+  if (e.target === authModal) closeAuthModal();
+});
 
 document.querySelectorAll('.auth-tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.auth-tabs button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const tab = btn.dataset.tab;
-    loginForm.style.display = tab === 'login' ? 'flex' : 'none';
-    registerForm.style.display = tab === 'register' ? 'flex' : 'none';
+    document.getElementById('loginForm').style.display = tab === 'login' ? 'flex' : 'none';
+    document.getElementById('registerForm').style.display = tab === 'register' ? 'flex' : 'none';
     document.getElementById('authMessage').className = 'auth-message';
   });
 });
 
-registerForm.addEventListener('submit', async (e) => {
+function showMessage(text, type) {
+  const el = document.getElementById('authMessage');
+  el.textContent = text;
+  el.className = 'auth-message ' + type;
+  setTimeout(() => { el.className = 'auth-message'; }, 4000);
+}
+
+/* === ЛОГИКА ВХОДА/РЕГИСТРАЦИИ === */
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const login = document.getElementById('regLogin').value.trim();
   const displayName = document.getElementById('regName').value.trim();
   const pass = document.getElementById('regPassword').value;
   const pass2 = document.getElementById('regPassword2').value;
-  
-  const role = document.getElementById('regRole').value; 
+  const role = document.getElementById('regRole').value;
 
   if (pass !== pass2) { showMessage('Пароли не совпадают', 'error'); return; }
-  if (!/^[A-Za-z0-9_.-]{3,40}$/.test(login)) {
-    showMessage('Логин: 3–40 символов, латиница/цифры/._-', 'error'); return;
-  }
-  if (!role) { showMessage('Пожалуйста, выберите роль', 'error'); return; } 
+  if (!/^[A-Za-z0-9_.-]{3,40}$/.test(login)) { showMessage('Логин: 3–40 символов, латиница/цифры', 'error'); return; }
+  if (!role) { showMessage('Выберите роль', 'error'); return; }
 
-  const btn = document.getElementById('registerBtn');
-  btn.disabled = true; btn.textContent = 'Отправка…';
+  const btn = document.getElementById('registerBtn'); btn.disabled = true; btn.textContent = 'Отправка…';
   try {
-    const r = await callApi({ action: 'register', login, password: pass, displayName, role }); 
-    
+    const r = await callApi({ action: 'register', login, password: pass, displayName, role });
     if (r.ok) {
-      showMessage('Регистрация успешна! Теперь войдите.', 'success');
-      registerForm.reset();
+      showMessage('Успешно! Теперь войдите.', 'success');
+      document.getElementById('registerForm').reset();
       document.querySelector('.auth-tabs button[data-tab="login"]').click();
-    } else if (r.error === 'login_taken') {
-      showMessage('Такой логин уже занят', 'error');
-    } else if (r.error === 'bad_input') {
-      showMessage('Проверьте логин (3+) и пароль (6+)', 'error');
-    } else {
-      showMessage('Ошибка регистрации: ' + (r.error || 'unknown'), 'error');
-    }
-  } catch (err) {
-    showMessage('Сеть: ' + err.message, 'error');
-  } finally {
-    btn.disabled = false; btn.textContent = 'Зарегистрироваться';
-  }
+    } else if (r.error === 'login_taken') { showMessage('Логин занят', 'error'); }
+    else { showMessage('Ошибка: ' + r.error, 'error'); }
+  } catch (err) { showMessage('Сеть: ' + err.message, 'error'); }
+  finally { btn.disabled = false; btn.textContent = 'Зарегистрироваться'; }
 });
 
-loginForm.addEventListener('submit', async (e) => {
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const login = document.getElementById('loginLogin').value.trim();
   const pass = document.getElementById('loginPassword').value;
 
-  const btn = document.getElementById('loginBtn');
-  btn.disabled = true; btn.textContent = 'Вход…';
+  const btn = document.getElementById('loginBtn'); btn.disabled = true; btn.textContent = 'Вход…';
   try {
     const r = await callApi({ action: 'login', login, password: pass });
     if (r.ok) {
       saveSession(r.token, r.displayName, r.role, login);
-      showMessage('Вы успешно вошли!', 'success');
-      loginForm.reset();
+      showMessage('Успешно!', 'success');
+      document.getElementById('loginForm').reset();
       renderAuth();
       loadPosts();
-    } else if (r.error === 'invalid_credentials') {
-      showMessage('Неверный логин или пароль', 'error');
-    } else {
-      showMessage('Ошибка входа: ' + (r.error || 'unknown'), 'error');
-    }
-  } catch (err) {
-    showMessage('Сеть: ' + err.message, 'error');
-  } finally {
-    btn.disabled = false; btn.textContent = 'Войти';
-  }
+      setTimeout(closeAuthModal, 1000);
+    } else { showMessage('Неверный логин или пароль', 'error'); }
+  } catch (err) { showMessage('Сеть: ' + err.message, 'error'); }
+  finally { btn.disabled = false; btn.textContent = 'Войти'; }
 });
 
-async function logout() {
+window.logout = async function() {
   const s = getSession();
-  if (s && s.token) {
-    try { await callApi({ action: 'logout', token: s.token }); } catch (e) { }
-  }
+  if (s && s.token) { try { await callApi({ action: 'logout', token: s.token }); } catch (e) {} }
   clearSession();
   renderAuth();
   loadPosts();
-  showMessage('Вы вышли из аккаунта', 'success');
+  closeAuthModal();
 }
-window.logout = logout;
 
 function renderAuth() {
   const session = getSession();
+  
+  // Обновляем шапку
   if (session) {
+    navUserArea.innerHTML = `
+      <span class="nav-user-badge">👤 ${escapeHtml(session.displayName)}</span>
+      <button class="btn-login-nav" onclick="openAuthModal()">Профиль</button>
+    `;
     authForms.style.display = 'none';
     loggedInPanel.style.display = 'block';
-    const initial = (session.displayName || session.login || '?')[0].toUpperCase();
+    const initial = (session.displayName || '?')[0].toUpperCase();
     loggedInPanel.innerHTML = `
-      <div class="logged-in-panel">
+      <div class="logged-in-profile">
         <div class="avatar">${escapeHtml(initial)}</div>
-        <div class="welcome">Добро пожаловать, ${escapeHtml(session.displayName)}!</div>
-        <div class="email">Логин: ${escapeHtml(session.login)}</div>
-        <div class="role">Роль: ${escapeHtml(session.role)}</div>
+        <h3 style="color:#1e293b;">${escapeHtml(session.displayName)}</h3>
+        <p style="color:#64748b; margin-bottom:0.5rem;">Логин: ${escapeHtml(session.login)}</p>
+        <p style="color:#0ea5e9; font-weight:600; margin-bottom:0;">${escapeHtml(session.role)}</p>
         <button class="btn-logout" onclick="logout()">Выйти</button>
       </div>
     `;
-    navUserBadge.textContent = '👤 ' + session.displayName;
   } else {
+    navUserArea.innerHTML = `<button class="btn-login-nav" onclick="openAuthModal()">Войти</button>`;
     authForms.style.display = 'block';
     loggedInPanel.style.display = 'none';
-    navUserBadge.textContent = '';
   }
   updateBlogUI();
 }
 
+/* === БЛОГ === */
 const commentForm = document.getElementById('commentForm');
-const authorInput = document.getElementById('authorInput');
-const textInput = document.getElementById('textInput');
-const postTitle = document.getElementById('postTitle');
-const commentsList = document.getElementById('commentsList');
-const blogHint = document.getElementById('blogHint');
 const blogNotAuth = document.getElementById('blogNotAuth');
+const commentsList = document.getElementById('commentsList');
 
 function updateBlogUI() {
   const s = getSession();
   if (s) {
     commentForm.style.display = 'flex';
     blogNotAuth.style.display = 'none';
-    authorInput.value = s.displayName;
-    blogHint.textContent = 'Вы вошли как ' + s.displayName + '. Автор подставляется автоматически.';
+    document.getElementById('authorInput').value = `${s.displayName}, ${s.role}`;
+    document.getElementById('blogHint').textContent = 'Вы вошли. Автор и роль подставлены автоматически.';
   } else {
     commentForm.style.display = 'none';
     blogNotAuth.style.display = 'block';
-    blogHint.textContent = '';
+    document.getElementById('blogHint').textContent = '';
   }
 }
 
@@ -549,13 +533,19 @@ async function loadPosts() {
       return;
     }
     commentsList.innerHTML = '';
+    
     posts.forEach(p => {
       const el = document.createElement('div');
       el.className = 'comment';
       
+      let authorRole = p.authorRole;
+      if (!authorRole) {
+        const teamMember = TEAM.find(t => t.name === p.authorName);
+        if (teamMember) authorRole = teamMember.role;
+      }
       
-      const authorRoleText = p.authorRole ? `, ${p.authorRole}` : ''; 
-      
+      const authorText = authorRole ? `${p.authorName || p.author}, ${authorRole}` : (p.authorName || p.author);
+
       el.innerHTML = `
         <div class="meta">
           <span class="author">${escapeHtml(p.title)}</span>
@@ -563,7 +553,7 @@ async function loadPosts() {
         </div>
         <div class="meta">
           <span style="color:#0ea5e9;font-size:0.85rem;font-weight:600;">
-            ${escapeHtml(p.authorName || p.author || '')}${escapeHtml(authorRoleText)}
+            ${escapeHtml(authorText)}
           </span>
         </div>
         <div class="text">${escapeHtml(p.content)}</div>
@@ -579,23 +569,17 @@ commentForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const s = getSession();
   if (!s) { showMessage('Сначала войдите', 'error'); return; }
-  const title = postTitle.value.trim();
-  const content = textInput.value.trim();
+  const title = document.getElementById('postTitle').value.trim();
+  const content = document.getElementById('textInput').value.trim();
   if (!title || !content) return;
 
   const btn = document.getElementById('postBtn');
   btn.disabled = true; btn.textContent = 'Публикация…';
   try {
-    const r = await callApi({
-      action: 'createPost',
-      token: s.token,
-      title,
-      content,
-      tags: []
-    });
+    const r = await callApi({ action: 'createPost', token: s.token, title, content, tags: [] });
     if (r.ok) {
-      postTitle.value = '';
-      textInput.value = '';
+      document.getElementById('postTitle').value = '';
+      document.getElementById('textInput').value = '';
       await loadPosts();
     } else if (r.error === 'unauthorized') {
       showMessage('Сессия истекла, войдите заново', 'error');
@@ -610,8 +594,7 @@ commentForm.addEventListener('submit', async (e) => {
   }
 });
 
-document.getElementById('btnReload').addEventListener('click', loadPosts);
-
+/* === ИНИЦИАЛИЗАЦИЯ === */
 renderTeam();
 renderAuth();
 loadPosts();

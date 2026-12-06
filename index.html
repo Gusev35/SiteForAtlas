@@ -7,156 +7,489 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  :root {
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --brand: #0f766e;
+    --brand-2: #14b8a6;
+    --brand-soft: #ccfbf1;
+    --accent: #f59e0b;
+    --radius: 18px;
+    --shadow-sm: 0 2px 8px rgba(15,23,42,0.06);
+    --shadow-md: 0 10px 30px rgba(15,23,42,0.08);
+    --shadow-lg: 0 24px 60px rgba(15,23,42,0.14);
+  }
+
   body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background: #f4f7fa;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    background: radial-gradient(circle at 15% 0%, #e6fffa 0%, transparent 40%),
+                radial-gradient(circle at 85% 15%, #eef2ff 0%, transparent 45%),
+                var(--bg);
+    min-height: 100vh;
   }
 
-  /* --- НАВИГАЦИЯ --- */
   nav {
-    position: sticky; top: 0;
-    background: #1e293b;
-    padding: 1rem 2rem;
-    display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center;
+    position: sticky;
+    top: 0;
     z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.9rem 2rem;
+    background: rgba(15,23,42,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
   }
-  nav a { color: #e2e8f0; text-decoration: none; font-weight: 600; transition: color 0.3s; }
-  nav a:hover { color: #38bdf8; }
-  
-  /* Правый блок навигации */
-  .nav-user-area { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
-  .nav-user-badge { color: #38bdf8; font-weight: 600; font-size: 0.95rem; }
-  .btn-login-nav {
-    background: #0ea5e9; color: #fff; border: none; padding: 0.5rem 1.2rem;
-    border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.3s;
+  nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    transition: background 0.25s, color 0.25s;
   }
-  .btn-login-nav:hover { background: #0284c7; }
+  nav a:hover {
+    color: #fff;
+    background: rgba(20,184,166,0.2);
+  }
 
-  /* --- СЕКЦИИ --- */
+  .nav-user-area {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .nav-user-badge {
+    color: #5eead4;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+  }
+  .btn-login-nav {
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff;
+    border: none;
+    padding: 0.55rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(20,184,166,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-login-nav:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(20,184,166,0.5);
+  }
+
   section {
-    max-width: 1150px; margin: 2rem auto; padding: 2rem;
-    background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    max-width: 1150px;
+    margin: 2.25rem auto;
+    padding: 2.5rem;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--line);
   }
   section h2 {
-    font-size: 2rem; margin-bottom: 1.5rem; color: #1e293b;
-    border-left: 5px solid #38bdf8; padding-left: 0.75rem;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.75rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
-  section p { margin-bottom: 1rem; color: #475569; }
+  section h2::before {
+    content: "";
+    width: 6px;
+    height: 28px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  }
+  section p { color: var(--ink-soft); }
 
-  /* --- БЛОКИ "О ПРОЕКТЕ" --- */
   .info-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
   }
   .info-card {
-    background: #f8fafc; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0;
-    border-top: 4px solid #38bdf8; transition: transform 0.3s;
+    position: relative;
+    background: #f8fafc;
+    padding: 1.75rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
   }
-  .info-card:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); }
-  .info-card h3 { color: #0ea5e9; margin-bottom: 0.75rem; font-size: 1.2rem; }
-  
-  /* --- ЭТАПЫ РАЗРАБОТКИ --- */
-  .timeline { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
-  .step {
-    display: flex; align-items: flex-start; gap: 1rem; padding: 1rem;
-    background: #f1f5f9; border-radius: 8px; border-left: 4px solid #cbd5e1;
+  .info-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
   }
-  .step.done { background: #f0fdf4; border-left-color: #22c55e; }
-  .step-icon {
-    width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-weight: bold; font-size: 0.9rem; flex-shrink: 0;
-    background: #e2e8f0; color: #64748b;
+  .info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-soft);
   }
-  .step.done .step-icon { background: #22c55e; color: #fff; }
-  .step-text { flex: 1; }
-  .step-text strong { color: #1e293b; display: block; margin-bottom: 0.2rem; }
+  .info-card h3 {
+    color: var(--brand);
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
 
-  /* --- ГАЛЕРЕЯ --- */
-  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-  .gallery-item {
-    background: #e2e8f0; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9;
-    display: flex; align-items: center; justify-content: center; color: #64748b;
-    border: 2px dashed #cbd5e1; transition: all 0.3s;
+  .timeline {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
   }
-  .gallery-item:hover { border-color: #38bdf8; color: #0ea5e9; background: #f0f9ff; cursor: pointer; }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: #f8fafc;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .step.done {
+    background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+    border-color: #99f6e4;
+  }
+  .step-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    background: #e2e8f0;
+    color: var(--muted);
+  }
+  .step.done .step-icon {
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(20,184,166,0.4);
+  }
+  .step-text strong {
+    color: var(--ink);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-weight: 700;
+  }
+  .step-text span { color: var(--muted); font-size: 0.95rem; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .gallery-item {
+    background: #f1f5f9;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    border: 2px dashed #cbd5e1;
+    transition: all 0.3s;
+  }
+  .gallery-item:hover {
+    border-color: var(--brand-2);
+    color: var(--brand);
+    background: var(--brand-soft);
+    cursor: pointer;
+  }
   .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* --- КОМАНДА --- */
-  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
   .team-card {
-    background: linear-gradient(135deg, #e0f2fe, #f0f9ff); padding: 1.5rem 1rem;
-    border-radius: 12px; text-align: center; transition: transform 0.3s;
+    background: linear-gradient(160deg, #ffffff, #f0fdfa);
+    padding: 1.75rem 1rem;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--line);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
   }
-  .team-card:hover { transform: scale(1.03); box-shadow: 0 8px 24px rgba(56,189,248,0.25); }
-  .team-card .avatar-img, .team-card .avatar-initial {
-    width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 1rem;
-    object-fit: cover; background: #38bdf8; color: #fff; display: flex; align-items: center; justify-content: center;
-    font-size: 2rem; font-weight: bold; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  .team-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-soft);
   }
-  .team-card .name { font-size: 1.1rem; font-weight: 700; color: #1e293b; }
-  .team-card .group { color: #0ea5e9; font-size: 0.88rem; font-weight: 600; }
-  .team-card .role { color: #64748b; font-size: 0.9rem; font-style: italic; }
-
-  /* --- БЛОГ --- */
-  .comment-form { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; background: #f8fafc; padding: 1.25rem; border-radius: 10px; }
-  .comment-form input, .comment-form textarea, .comment-form select {
-    padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 1rem; resize: vertical;
+  .team-card .avatar-img,
+  .team-card .avatar-initial {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 800;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 18px rgba(20,184,166,0.3);
   }
-  .comment-form input:focus, .comment-form textarea:focus, .comment-form select:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
-  .comment-form button { background: #0ea5e9; color: #fff; border: none; padding: 0.75rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; }
-  .comment-form button:hover { background: #0284c7; }
-  
-  .comments-list { display: flex; flex-direction: column; gap: 1rem; }
-  .comment { background: #f1f5f9; padding: 1rem 1.25rem; border-radius: 10px; border-left: 4px solid #38bdf8; animation: fadeIn 0.4s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-  .comment .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
-  .comment .author { font-weight: 700; color: #1e293b; font-size: 1.1rem; }
-  .comment .date { color: #94a3b8; font-size: 0.85rem; }
-  .comment .text { color: #475569; white-space: pre-wrap; margin-top: 0.5rem; }
+  .team-card .name { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+  .team-card .group { color: var(--brand); font-size: 0.85rem; font-weight: 700; margin-top: 0.15rem; }
+  .team-card .role { color: var(--muted); font-size: 0.88rem; font-style: italic; margin-top: 0.15rem; }
 
-  /* --- ВИДЕО --- */
-  .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
-  .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #f8fafc, #f0fdfa);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+  }
+  .comment-form input,
+  .comment-form textarea,
+  .comment-form select {
+    padding: 0.8rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: #fff;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .comment-form input:focus,
+  .comment-form textarea:focus,
+  .comment-form select:focus {
+    outline: none;
+    border-color: var(--brand-2);
+    box-shadow: 0 0 0 4px rgba(20,184,166,0.15);
+  }
+  .comment-form button {
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff;
+    border: none;
+    padding: 0.85rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(20,184,166,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .comment-form button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(20,184,166,0.45);
+  }
 
-  /* --- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ --- */
+  .comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .comment {
+    background: #fff;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--brand-2);
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .comment .meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .comment .author { font-weight: 800; color: var(--ink); font-size: 1.1rem; }
+  .comment .date { color: #94a3b8; font-size: 0.82rem; }
+  .comment .text { color: var(--ink-soft); white-space: pre-wrap; margin-top: 0.6rem; }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
   .modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px);
-    display: none; align-items: center; justify-content: center; z-index: 1000;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.72);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
   }
   .modal-overlay.active { display: flex; }
   .modal-content {
-    background: #fff; width: 100%; max-width: 420px; padding: 2rem;
-    border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative;
-    animation: slideUp 0.3s ease;
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    padding: 2.25rem;
+    border-radius: 22px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes slideUp {
+    from { transform: translateY(24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
   .close-modal {
-    position: absolute; top: 15px; right: 15px; background: none; border: none;
-    font-size: 1.5rem; color: #94a3b8; cursor: pointer;
+    position: absolute;
+    top: 18px; right: 18px;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
   }
-  .close-modal:hover { color: #1e293b; }
-  
-  .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; background: #f1f5f9; padding: 0.4rem; border-radius: 10px; }
-  .auth-tabs button { flex: 1; padding: 0.7rem; border: none; background: transparent; border-radius: 8px; font-size: 1rem; font-weight: 600; color: #64748b; cursor: pointer; transition: all 0.3s; }
-  .auth-tabs button.active { background: #fff; color: #0ea5e9; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-  .auth-form { display: flex; flex-direction: column; gap: 0.9rem; }
-  .auth-form input, .auth-form select { padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 1rem; }
-  .auth-form input:focus, .auth-form select:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
-  .auth-form button[type="submit"] { background: #0ea5e9; color: #fff; border: none; padding: 0.85rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
-  .auth-form button[type="submit"]:hover { background: #0284c7; }
-  .auth-message { margin-top: 1rem; padding: 0.75rem; border-radius: 8px; font-size: 0.95rem; display: none; }
+  .close-modal:hover { background: #e2e8f0; color: var(--ink); }
+
+  .auth-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.75rem;
+    background: #f1f5f9;
+    padding: 0.35rem;
+    border-radius: 14px;
+  }
+  .auth-tabs button {
+    flex: 1;
+    padding: 0.7rem;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .auth-tabs button.active {
+    background: #fff;
+    color: var(--brand);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.08);
+  }
+  .auth-form { display: flex; flex-direction: column; gap: 0.85rem; }
+  .auth-form input,
+  .auth-form select {
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .auth-form input:focus,
+  .auth-form select:focus {
+    outline: none;
+    border-color: var(--brand-2);
+    box-shadow: 0 0 0 4px rgba(20,184,166,0.15);
+  }
+  .auth-form button[type="submit"] {
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff;
+    border: none;
+    padding: 0.9rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(20,184,166,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .auth-form button[type="submit"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(20,184,166,0.45);
+  }
+  .auth-message {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: none;
+  }
   .auth-message.error { display: block; background: #fee2e2; color: #b91c1c; }
   .auth-message.success { display: block; background: #dcfce7; color: #15803d; }
-  
-  .logged-in-profile { text-align: center; }
-  .logged-in-profile .avatar { width: 70px; height: 70px; border-radius: 50%; background: #0ea5e9; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; margin: 0 auto 1rem; }
-  .btn-logout { background: #ef4444; color: #fff; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 1rem;}
-  .btn-logout:hover { background: #dc2626; }
 
-  footer { text-align: center; padding: 2rem; color: #94a3b8; font-size: 0.9rem; }
+  .logged-in-profile { text-align: center; }
+  .logged-in-profile .avatar {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.9rem; font-weight: 800;
+    margin: 0 auto 1rem;
+    box-shadow: 0 6px 18px rgba(20,184,166,0.35);
+  }
+  .btn-logout {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1.25rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-logout:hover { background: #dc2626; transform: translateY(-1px); }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #94a3b8;
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+  }
 </style>
 </head>
 <body>
@@ -167,16 +500,11 @@
   <a href="#team">Команда</a>
   <a href="#blog">Блог</a>
   <a href="#training">Тренинг</a>
-  
-  <!-- Правый блок: Авторизация -->
-  <div class="nav-user-area" id="navUserArea">
-    <!-- Сюда JS вставит либо кнопку "Войти", либо имя пользователя -->
-  </div>
+  <div class="nav-user-area" id="navUserArea"></div>
 </nav>
 
 <section id="about">
   <h2>О проекте</h2>
-  
   <div class="info-grid">
     <div class="info-card">
       <h3>Назначение</h3>
@@ -192,7 +520,7 @@
     </div>
   </div>
 
-  <h3 style="margin-top: 2rem; color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">Этапы разработки</h3>
+  <h3 style="margin-top: 2.25rem; color: var(--ink); font-size: 1.2rem; font-weight: 800;">Этапы разработки</h3>
   <div class="timeline">
     <div class="step done">
       <div class="step-icon">✓</div>
@@ -229,15 +557,12 @@
   <h2>Галерея проекта</h2>
   <p>Скриншоты и концепт-арты из разрабатываемого приложения.</p>
   <div class="gallery-grid">
-    <!-- Картинка 1 -->
     <div class="gallery-item">
       <img src="Gallery/bones.jpg" alt="Скелет человека" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Нет фото (bones)</span>';">
     </div>
-    <!-- Картинка 2 -->
     <div class="gallery-item">
       <img src="Gallery/muscles.jpg" alt="Мышечная система" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Нет фото (muscles)</span>';">
     </div>
-    <!-- Картинка 3 -->
     <div class="gallery-item">
       <img src="Gallery/ui.jpg" alt="Интерфейс приложения" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>Нет фото (ui)</span>';">
     </div>
@@ -256,12 +581,12 @@
 
   <form class="comment-form" id="commentForm" style="display:none;">
     <input type="text" id="postTitle" placeholder="Заголовок поста" required maxlength="120">
-    <input type="text" id="authorInput" placeholder="Автор" readonly style="background:#e0f2fe; cursor:default;">
+    <input type="text" id="authorInput" placeholder="Автор" readonly style="background:#e6fffa; cursor:default;">
     <textarea id="textInput" placeholder="Текст поста..." rows="4" required maxlength="4000"></textarea>
     <button type="submit" id="postBtn">Опубликовать</button>
   </form>
 
-  <div id="blogNotAuth" style="color:#64748b; margin-bottom:1.5rem; padding:1rem; background:#f1f5f9; border-radius:8px; text-align:center;">
+  <div id="blogNotAuth" style="color:#64748b; margin-bottom:1.5rem; padding:1.25rem; background:#f8fafc; border-radius:14px; border:1px dashed var(--line); text-align:center;">
     Чтобы публиковать посты, нажмите <strong>«Войти»</strong> в правом верхнем углу.
   </div>
 
@@ -273,7 +598,6 @@
 <section id="training">
   <h2>Тренинг</h2>
   <p>Видео-демонстрация работы с приложением «Атлас тела человека» на Unity.</p>
-  
   <div class="video-wrapper">
     <iframe src="https://vkvideo.ru/video-242791564_456239017?list=ln-ajDRiitGdDZBHE6Z4h" title="Видео тренинга" allow="autoplay; encrypted-media; fullscreen; picture-in-picture;" allowfullscreen></iframe>
   </div>
@@ -284,23 +608,19 @@
   © 2026 Атлас тела человека — Unity. Учебный проект.
 </footer>
 
-<!-- МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ -->
 <div class="modal-overlay" id="authModal">
   <div class="modal-content">
     <button class="close-modal" onclick="closeAuthModal()">&times;</button>
-    
     <div id="authForms">
       <div class="auth-tabs">
         <button type="button" class="active" data-tab="login">Вход</button>
         <button type="button" data-tab="register">Регистрация</button>
       </div>
-
       <form class="auth-form" id="loginForm">
         <input type="text" id="loginLogin" placeholder="Логин" required autocomplete="username">
         <input type="password" id="loginPassword" placeholder="Пароль" required autocomplete="current-password">
         <button type="submit" id="loginBtn">Войти</button>
       </form>
-
       <form class="auth-form" id="registerForm" style="display:none;">
         <input type="text" id="regLogin" placeholder="Логин (латиница/цифры, 3–40)" required minlength="3" maxlength="40">
         <input type="text" id="regName" placeholder="Отображаемое имя" required maxlength="60">
@@ -318,29 +638,23 @@
       </form>
       <div class="auth-message" id="authMessage"></div>
     </div>
-
-    <div id="loggedInPanel" style="display:none;">
-      <!-- Содержимое профиля рендерится через JS -->
-    </div>
+    <div id="loggedInPanel" style="display:none;"></div>
   </div>
 </div>
 
 <script>
-/* =====================================================================
-   НАСТРОЙКА: вставьте ваш URL сюда!
-   ===================================================================== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwik8Gx-dIGfVHMmjMxcCARzsv2xp1DcBjFDBj7AfwaBJby7idi4EJ3dgljVZcHkmEMeg/exec';
 
 const TEAM = [
-  { name: 'Столбова Алина',    group: 'ПИЭ-23',   role: 'Проект-менеджер',           photo: 'Team/StolbovaAlina.png' },
-  { name: 'Кропотова Вера',    group: 'ПМИ-25',   role: 'Аналитик + Технический писатель', photo: 'Team/KropotovaVera.png' },
-  { name: 'Сенчилов Максим',   group: 'ПИЭ-23',   role: 'Проектировщик',             photo: 'Team/SenchilovMaxim.png' },
-  { name: 'Макаров Данил',     group: 'ПМИ-25',   role: 'Проектировщик',             photo: 'Team/MakarovDanil.png' },
-  { name: 'Константинова Любовь', group: 'ПМИ-25', role: 'Проектировщик',            photo: 'Team/KonstantinovaLyubov.png' },
-  { name: 'Морозов Даниил',    group: 'ИВТ-24',   role: 'Тестировщик',               photo: 'Team/MorozovDanil.png' },
-  { name: 'Селин Сергей',      group: 'МОАИС-25', role: 'Тестировщик',               photo: 'Team/SelinSergey.png' },
-  { name: 'Гусев Дмитрий',     group: 'ПМИ-23',   role: 'Разработчик',               photo: 'Team/GusevDmitry.png' },
-  { name: 'Левкин Андрей',     group: 'МОАИС-23', role: 'Разработчик',               photo: 'Team/LevkinAndrey.png' }
+  { name: 'Столбова Алина', group: 'ПИЭ-23', role: 'Проект-менеджер', photo: 'Team/StolbovaAlina.png' },
+  { name: 'Кропотова Вера', group: 'ПМИ-25', role: 'Аналитик + Технический писатель', photo: 'Team/KropotovaVera.png' },
+  { name: 'Сенчилов Максим', group: 'ПИЭ-23', role: 'Проектировщик', photo: 'Team/SenchilovMaxim.png' },
+  { name: 'Макаров Данил', group: 'ПМИ-25', role: 'Проектировщик', photo: 'Team/MakarovDanil.png' },
+  { name: 'Константинова Любовь', group: 'ПМИ-25', role: 'Проектировщик', photo: 'Team/KonstantinovaLyubov.png' },
+  { name: 'Морозов Даниил', group: 'ИВТ-24', role: 'Тестировщик', photo: 'Team/MorozovDanil.png' },
+  { name: 'Селин Сергей', group: 'МОАИС-25', role: 'Тестировщик', photo: 'Team/SelinSergey.png' },
+  { name: 'Гусев Дмитрий', group: 'ПМИ-23', role: 'Разработчик', photo: 'Team/GusevDmitry.png' },
+  { name: 'Левкин Андрей', group: 'МОАИС-23', role: 'Разработчик', photo: 'Team/LevkinAndrey.png' }
 ];
 
 function escapeHtml(str) {
@@ -348,12 +662,15 @@ function escapeHtml(str) {
   div.textContent = str == null ? '' : str;
   return div.innerHTML;
 }
+
 function formatDate(iso) {
   const d = new Date(iso);
-  return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleString('ru-RU', {
+    day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit'
+  });
 }
 
-/* === РЕНДЕР КОМАНДЫ === */
 function renderTeam() {
   const grid = document.getElementById('teamGrid');
   grid.innerHTML = '';
@@ -362,7 +679,8 @@ function renderTeam() {
     const card = document.createElement('div');
     card.className = 'team-card';
     card.innerHTML = `
-      <img class="avatar-img" src="${person.photo}" alt="${escapeHtml(person.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <img class="avatar-img" src="${person.photo}" alt="${escapeHtml(person.name)}"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       <div class="avatar-initial" style="display:none;">${escapeHtml(initial)}</div>
       <div class="name">${escapeHtml(person.name)}</div>
       <div class="group">${escapeHtml(person.group)}</div>
@@ -372,7 +690,6 @@ function renderTeam() {
   });
 }
 
-/* === API И СЕССИЯ === */
 async function callApi(payload) {
   if (!API_URL || API_URL.indexOf('http') !== 0) throw new Error('API_URL не настроен');
   const res = await fetch(API_URL, {
@@ -388,18 +705,15 @@ function getSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY
 function saveSession(token, displayName, role, login) { localStorage.setItem(SESSION_KEY, JSON.stringify({ token, displayName, role, login })); }
 function clearSession() { localStorage.removeItem(SESSION_KEY); }
 
-/* === УПРАВЛЕНИЕ МОДАЛЬНЫМ ОКНОМ === */
 const authModal = document.getElementById('authModal');
 const authForms = document.getElementById('authForms');
 const loggedInPanel = document.getElementById('loggedInPanel');
 const navUserArea = document.getElementById('navUserArea');
 
-window.openAuthModal = function() { authModal.classList.add('active'); }
-window.closeAuthModal = function() { authModal.classList.remove('active'); }
+window.openAuthModal = function() { authModal.classList.add('active'); };
+window.closeAuthModal = function() { authModal.classList.remove('active'); };
 
-authModal.addEventListener('click', (e) => {
-  if (e.target === authModal) closeAuthModal();
-});
+authModal.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
 
 document.querySelectorAll('.auth-tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -419,7 +733,6 @@ function showMessage(text, type) {
   setTimeout(() => { el.className = 'auth-message'; }, 4000);
 }
 
-/* === ЛОГИКА ВХОДА/РЕГИСТРАЦИИ === */
 document.getElementById('registerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const login = document.getElementById('regLogin').value.trim();
@@ -432,17 +745,24 @@ document.getElementById('registerForm').addEventListener('submit', async (e) => 
   if (!/^[A-Za-z0-9_.-]{3,40}$/.test(login)) { showMessage('Логин: 3–40 символов, латиница/цифры', 'error'); return; }
   if (!role) { showMessage('Выберите роль', 'error'); return; }
 
-  const btn = document.getElementById('registerBtn'); btn.disabled = true; btn.textContent = 'Отправка…';
+  const btn = document.getElementById('registerBtn');
+  btn.disabled = true; btn.textContent = 'Отправка…';
   try {
     const r = await callApi({ action: 'register', login, password: pass, displayName, role });
     if (r.ok) {
       showMessage('Успешно! Теперь войдите.', 'success');
       document.getElementById('registerForm').reset();
       document.querySelector('.auth-tabs button[data-tab="login"]').click();
-    } else if (r.error === 'login_taken') { showMessage('Логин занят', 'error'); }
-    else { showMessage('Ошибка: ' + r.error, 'error'); }
-  } catch (err) { showMessage('Сеть: ' + err.message, 'error'); }
-  finally { btn.disabled = false; btn.textContent = 'Зарегистрироваться'; }
+    } else if (r.error === 'login_taken') {
+      showMessage('Логин занят', 'error');
+    } else {
+      showMessage('Ошибка: ' + r.error, 'error');
+    }
+  } catch (err) {
+    showMessage('Сеть: ' + err.message, 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Зарегистрироваться';
+  }
 });
 
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -450,7 +770,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   const login = document.getElementById('loginLogin').value.trim();
   const pass = document.getElementById('loginPassword').value;
 
-  const btn = document.getElementById('loginBtn'); btn.disabled = true; btn.textContent = 'Вход…';
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Вход…';
   try {
     const r = await callApi({ action: 'login', login, password: pass });
     if (r.ok) {
@@ -460,9 +781,14 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
       renderAuth();
       loadPosts();
       setTimeout(closeAuthModal, 1000);
-    } else { showMessage('Неверный логин или пароль', 'error'); }
-  } catch (err) { showMessage('Сеть: ' + err.message, 'error'); }
-  finally { btn.disabled = false; btn.textContent = 'Войти'; }
+    } else {
+      showMessage('Неверный логин или пароль', 'error');
+    }
+  } catch (err) {
+    showMessage('Сеть: ' + err.message, 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Войти';
+  }
 });
 
 window.logout = async function() {
@@ -472,12 +798,11 @@ window.logout = async function() {
   renderAuth();
   loadPosts();
   closeAuthModal();
-}
+};
 
 function renderAuth() {
   const session = getSession();
-  
-  // Обновляем шапку
+
   if (session) {
     navUserArea.innerHTML = `
       <span class="nav-user-badge">👤 ${escapeHtml(session.displayName)}</span>
@@ -489,9 +814,9 @@ function renderAuth() {
     loggedInPanel.innerHTML = `
       <div class="logged-in-profile">
         <div class="avatar">${escapeHtml(initial)}</div>
-        <h3 style="color:#1e293b;">${escapeHtml(session.displayName)}</h3>
-        <p style="color:#64748b; margin-bottom:0.5rem;">Логин: ${escapeHtml(session.login)}</p>
-        <p style="color:#0ea5e9; font-weight:600; margin-bottom:0;">${escapeHtml(session.role)}</p>
+        <h3 style="color:var(--ink); font-weight:800;">${escapeHtml(session.displayName)}</h3>
+        <p style="color:var(--muted); margin-bottom:0.5rem;">Логин: ${escapeHtml(session.login)}</p>
+        <p style="color:var(--brand); font-weight:700; margin-bottom:0;">${escapeHtml(session.role)}</p>
         <button class="btn-logout" onclick="logout()">Выйти</button>
       </div>
     `;
@@ -503,7 +828,6 @@ function renderAuth() {
   updateBlogUI();
 }
 
-/* === БЛОГ === */
 const commentForm = document.getElementById('commentForm');
 const blogNotAuth = document.getElementById('blogNotAuth');
 const commentsList = document.getElementById('commentsList');
@@ -533,26 +857,22 @@ async function loadPosts() {
       return;
     }
     commentsList.innerHTML = '';
-    
     posts.forEach(p => {
       const el = document.createElement('div');
       el.className = 'comment';
-      
       let authorRole = p.authorRole;
       if (!authorRole) {
         const teamMember = TEAM.find(t => t.name === p.authorName);
         if (teamMember) authorRole = teamMember.role;
       }
-      
       const authorText = authorRole ? `${p.authorName || p.author}, ${authorRole}` : (p.authorName || p.author);
-
       el.innerHTML = `
         <div class="meta">
           <span class="author">${escapeHtml(p.title)}</span>
           <span class="date">${formatDate(p.createdAt)}</span>
         </div>
         <div class="meta">
-          <span style="color:#0ea5e9;font-size:0.85rem;font-weight:600;">
+          <span style="color:var(--brand);font-size:0.85rem;font-weight:700;">
             ${escapeHtml(authorText)}
           </span>
         </div>
@@ -594,7 +914,6 @@ commentForm.addEventListener('submit', async (e) => {
   }
 });
 
-/* === ИНИЦИАЛИЗАЦИЯ === */
 renderTeam();
 renderAuth();
 loadPosts();
